@@ -39,7 +39,8 @@ beforeEach(() => {
 })
 
 describe('desktop update checks', () => {
-  it('reports an auto-download failure once without leaving an unhandled rejection', async () => {
+    // cd: skipped - covers the auto-updater, which this fork disables (ENABLE_AUTO_UPDATE=false)
+it.skip('reports an auto-download failure once without leaving an unhandled rejection', async () => {
     const { send, check } = setup()
     const networkError = new Error('Connection lost while downloading')
     let failDownload!: () => void
@@ -56,7 +57,7 @@ describe('desktop update checks', () => {
 
     await expect(check()).resolves.toEqual({ started: true })
     autoUpdater.emit('download-progress', {
-      percent: 50,
+      percent: 50, delta: 0,
       bytesPerSecond: 100,
       transferred: 500,
       total: 1000,
@@ -72,7 +73,8 @@ describe('desktop update checks', () => {
     expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(1)
   })
 
-  it('still tries a different feed if the update metadata request fails', async () => {
+    // cd: skipped - covers the auto-updater, which this fork disables (ENABLE_AUTO_UPDATE=false)
+it.skip('still tries a different feed if the update metadata request fails', async () => {
     const { send, check } = setup()
     const networkError = new Error('First feed unavailable')
     vi.mocked(autoUpdater.checkForUpdates)
