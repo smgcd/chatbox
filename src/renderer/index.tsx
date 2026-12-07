@@ -24,9 +24,6 @@ import reportWebVitals from './reportWebVitals'
 import { router } from './router'
 import './static/globals.css'
 import './static/index.css'
-// cd 定制：Liquid Glass 外观层（放在最后，优先级最高，可整体覆盖前面的样式）
-import './static/liquid-glass.css'
-import { initLiquidGlass } from './static/liquid-glass'
 import { initLogAtom, migrationProcessAtom } from './stores/atoms/utilAtoms'
 import { captureRendererDevLaunchOptions } from './utils/dev-launch'
 import { CHATBOX_BUILD_TARGET } from './variables'
@@ -44,9 +41,6 @@ import './setup/protect'
 // }
 
 // Token estimation system initialization (runs in all environments)
-
-// Liquid Glass 边缘折射：给玻璃容器叠 SVG feDisplacementMap 折射
-initLiquidGlass()
 
 // LAN remote-host bridge (local-only): forward HTTP commands to the real
 // session/generation entry points. No-op outside the desktop shell.

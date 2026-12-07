@@ -398,22 +398,12 @@ function Root() {
                 : undefined
             }
           >
-            <Box
-              className={`lg-main-panel h-full overflow-hidden border-[0.5px] border-solid border-chatbox-border-primary ${
-                hasBackgroundImage ? 'bg-transparent' : 'bg-chatbox-background-primary'
-              }`}
-              sx={{
-                borderRadius: { xs: 0, sm: '16px' },
-                boxShadow: { xs: 'none', sm: platform.type === 'web' ? 'none' : '0 0 22px rgba(0, 0, 0, 0.11)' },
-              }}
-            >
-              {!isSmallScreen && wallpaperUrl && <BackgroundImageOverlay imageUrl={wallpaperUrl} />}
-              {/* Keyed per route so a crashing page stays contained to that page
-                  instead of latching the whole main area until the app restarts. */}
-              <ErrorBoundary key={location.pathname} name="main">
-                <Outlet />
-              </ErrorBoundary>
-            </Box>
+            {!isSmallScreen && wallpaperUrl && <BackgroundImageOverlay imageUrl={wallpaperUrl} />}
+            {/* Keyed per route so a crashing page stays contained to that page
+                instead of latching the whole main area until the app restarts. */}
+            <ErrorBoundary key={location.pathname} name="main">
+              <Outlet />
+            </ErrorBoundary>
           </Box>
         </Box>
       </Grid>

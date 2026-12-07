@@ -218,7 +218,7 @@ export default function Sidebar() {
         gap={0}
         pt={titleBarHeight ? 0 : 'var(--mobile-safe-area-inset-top, 0px)'}
         pb="var(--mobile-safe-area-inset-bottom, 0px)"
-        className="lg-sidebar relative"
+        className="relative"
       >
         {/* Wide layouts show the app name and the collapse button in the app title bar. */}
         {isSmallScreen && (

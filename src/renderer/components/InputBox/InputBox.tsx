@@ -1750,7 +1750,7 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
                   color={showingStopControl ? 'dark' : 'chatbox-brand'}
                   radius="xl"
                   onClick={showingStopControl ? onStopGenerating : () => handleSubmit()}
-                  className={cn('lg-send-btn shrink-0 mb-1', !showingStopControl && submitBlocked && SEND_BUTTON_BLOCKED_CLASS)}
+                  className={cn('shrink-0 mb-1', !showingStopControl && submitBlocked && SEND_BUTTON_BLOCKED_CLASS)}
                 >
                   {showingStopControl ? (
                     stopGenerationStatus === 'stopping' ? (
